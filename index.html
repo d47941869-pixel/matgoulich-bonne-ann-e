@@ -89,127 +89,39 @@
   @keyframes driftC{ 0%{ transform:translate(0,0) scale(1); } 100%{ transform:translate(4vmax,-4vmax) scale(1.1); } }
   @keyframes driftD{ 0%{ transform:translate(0,0) scale(1); } 100%{ transform:translate(-4vmax,-3vmax) scale(1.15); } }
 
-  /* ---------- Big romantic beating heart, adrift behind everything, now with real 3D depth ---------- */
-  #bg-heart{
+  /* ---------- Big rose, adrift behind everything (replaces the old heart) ---------- */
+  #bg-rose{
     position:fixed; z-index:1; pointer-events:none;
     left:50%; top:50%;
-    width:min(78vmin, 620px); height:min(78vmin, 620px);
+    width:min(74vmin, 600px); height:min(74vmin, 600px);
     transform:translate(-50%,-50%);
-    animation: heartDrift 16s ease-in-out infinite;
-    animation-play-state: paused;
     opacity:0;
-    perspective: 900px;
     transition: opacity 1600ms var(--ease-cinema);
   }
-  /* heart stays invisible & still until revealed (i.e. never during the opening loader) */
-  #bg-heart.visible{
-    opacity:1;
-    animation-play-state: running;
+  #bg-rose.visible{ opacity:0.8; }
+  #bg-rose svg{
+    width:100%; height:100%; display:block; overflow:visible;
+    animation: roseSway 12s ease-in-out infinite;
+    filter: drop-shadow(0 22px 40px rgba(8,2,3,0.55)) drop-shadow(0 0 60px rgba(230,204,142,0.22));
   }
-  .heart-3d{
-    width:100%; height:100%; position:relative;
-    transform-style: preserve-3d;
-    animation: heart3DTurn 9s ease-in-out infinite;
-    animation-play-state: paused;
+  #bg-rose.pulse svg{ animation: roseBloom 1000ms var(--ease-cinema) 1; }
+  @keyframes roseSway{
+    0%,100%{ transform: rotate(-3deg) scale(1); }
+    50%{ transform: rotate(3deg) scale(1.03); }
   }
-  #bg-heart.visible .heart-3d{ animation-play-state: running; }
-  .heart-3d-scale{
-    width:100%; height:100%; position:relative;
-    transform-style: preserve-3d;
-    animation: heartbeat 2.6s ease-in-out infinite;
-    animation-play-state: paused;
+  @keyframes roseBloom{
+    0%{ transform: scale(1) rotate(0deg); }
+    30%{ transform: scale(1.07) rotate(-2deg); }
+    100%{ transform: scale(1) rotate(0deg); }
   }
-  #bg-heart.visible .heart-3d-scale{ animation-play-state: running; }
-  .heart-3d-back, .heart-3d-front{
-    position:absolute; inset:0; width:100%; height:100%; overflow:visible;
-  }
-  /* the dark "underside" layer, offset back in Z, gives the heart real thickness as it turns */
-  .heart-3d-back{ transform: translateZ(-16px) scale(0.965); }
-  .heart-3d-back path{ fill:var(--plum); opacity:0.92; }
-  .heart-3d-front{ transform: translateZ(7px); filter: drop-shadow(0 16px 30px rgba(8,2,3,0.55)) drop-shadow(0 0 60px rgba(230,204,142,0.35)); }
-  #bg-heart .heart-3d-front path{
-    fill:url(#bgHeartGrad);
-    opacity:1;
-  }
-  .heart-shine{ fill:rgba(255,250,240,0.75); filter:blur(3px); mix-blend-mode:screen; opacity:0.8; }
-  /* cool pop animation fired each time she picks an answer — scale/opacity only so it stays smooth on phones */
-  #bg-heart.pulse .heart-3d-scale{
-    animation: heartPulseBeat 1050ms var(--ease-cinema) 1;
-  }
-  #bg-heart.pulse .heart-3d-front{
-    animation: heartPulseGlow 1050ms ease-out 1;
-  }
-  @keyframes heart3DTurn{
-    0%,100%{ transform: rotateY(-26deg) rotateX(7deg); }
-    50%{ transform: rotateY(26deg) rotateX(-5deg); }
-  }
-  @keyframes heartbeat{
-    0%{ transform:scale(1); }
-    14%{ transform:scale(1.09); }
-    28%{ transform:scale(0.98); }
-    42%{ transform:scale(1.14); }
-    60%{ transform:scale(1); }
-    100%{ transform:scale(1); }
-  }
-  @keyframes heartPulseBeat{
-    0%{ transform:scale(1) rotate(0deg); }
-    16%{ transform:scale(1.5) rotate(-3deg); }
-    32%{ transform:scale(0.88) rotate(2deg); }
-    50%{ transform:scale(1.32) rotate(-1.5deg); }
-    70%{ transform:scale(0.96) rotate(0.5deg); }
-    100%{ transform:scale(1) rotate(0deg); }
-  }
-  @keyframes heartPulseGlow{
-    0%{ filter: drop-shadow(0 16px 30px rgba(8,2,3,0.55)) drop-shadow(0 0 60px rgba(230,204,142,0.35)) brightness(1); }
-    22%{ filter: drop-shadow(0 16px 30px rgba(8,2,3,0.55)) drop-shadow(0 0 60px rgba(230,204,142,0.35)) brightness(1.45); }
-    100%{ filter: drop-shadow(0 16px 30px rgba(8,2,3,0.55)) drop-shadow(0 0 60px rgba(230,204,142,0.35)) brightness(1); }
-  }
-  @keyframes heartDrift{
-    0%,100%{ transform:translate(-50%,-50%) rotate(-1.5deg); }
-    50%{ transform:translate(-50%,-52%) rotate(1.5deg); }
-  }
-  /* expanding rings that ripple outward from the heart on each pulse */
-  .heart-ring{
-    position:absolute; left:50%; top:55%;
-    width:26%; height:26%;
-    transform:translate(-50%,-50%) scale(0.35);
-    border-radius:50%;
-    border:1.5px solid rgba(246,198,107,0.7);
-    opacity:0.85; pointer-events:none;
-    animation: heartRingOut 1150ms var(--ease-cinema) forwards;
-  }
-  @keyframes heartRingOut{
-    0%{ transform:translate(-50%,-50%) scale(0.3); opacity:0.85; border-color:rgba(246,198,107,0.8); }
-    100%{ transform:translate(-50%,-50%) scale(2.8); opacity:0; border-color:rgba(185,39,63,0.1); }
-  }
-  /* soft halo that blooms behind the heart on every pulse */
-  #bg-heart::before{
-    content:''; position:absolute; inset:-35%; border-radius:50%;
-    background: radial-gradient(circle, rgba(246,198,107,0.5) 0%, rgba(223,72,99,0.22) 42%, transparent 72%);
-    opacity:0; pointer-events:none;
-  }
-  #bg-heart.pulse::before{ animation: haloFlash 1100ms ease-out 1; }
-  @keyframes haloFlash{
-    0%{ opacity:0; transform:scale(0.7); }
-    25%{ opacity:1; transform:scale(1.08); }
-    100%{ opacity:0; transform:scale(1.35); }
-  }
-  /* small gold sparks that shoot outward from the heart on each pulse */
-  .heart-spark{
-    position:absolute; left:50%; top:55%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px;
-    border-radius:50%; background:var(--gold-bright);
-    box-shadow:0 0 10px 2px rgba(246,198,107,0.9);
-    opacity:0; pointer-events:none;
-    animation: sparkFly 950ms ease-out forwards;
-  }
-  @keyframes sparkFly{
-    0%{ opacity:0; transform:translate(0,0) scale(0.3); }
-    18%{ opacity:1; transform:translate(calc(var(--tx)*0.3), calc(var(--ty)*0.3)) scale(1); }
-    100%{ opacity:0; transform:translate(var(--tx), var(--ty)) scale(0.25); }
-  }
-  @media (max-width:680px){ #bg-heart{ width:min(92vmin, 520px); height:min(92vmin, 520px); } }
-  @media (prefers-reduced-motion: reduce){
-    #bg-heart, #bg-heart svg{ animation:none; }
+  @media (max-width:680px){ #bg-rose{ width:min(92vmin, 520px); height:min(92vmin, 520px); } }
+  @media (prefers-reduced-motion: reduce){ #bg-rose svg{ animation:none; } }
+
+  /* New Year countdown under the hero line */
+  .ny-countdown{
+    font-family:'Playfair Display', serif; font-size:clamp(0.92rem,3vw,1.12rem);
+    letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-soft);
+    margin:-18px 0 40px; min-height:1.4em; font-variant-numeric:tabular-nums;
   }
 
   /* fine editorial grain for a premium, printed feel */
@@ -469,12 +381,10 @@
   /* ---------- Loader ---------- */
   #scene-loader{ background:transparent; }
   .loader-seal{ width:132px; height:132px; margin-bottom:34px; position:relative; perspective:640px; }
-  .loader-heart-3d{ animation: heart3DTurn 5.2s ease-in-out infinite; animation-play-state:running; }
-  .loader-heart-3d .heart-3d-scale{ animation: heartbeat 2.6s ease-in-out infinite, monoFadeIn 900ms var(--ease-soft) forwards; animation-play-state:running; }
-  .loader-heart-3d .heart-3d-back path{ fill:var(--burgundy); opacity:0.9; }
-  .loader-heart-3d .heart-3d-front path{
-    fill:url(#loaderHeartGrad);
-    filter: drop-shadow(0 8px 16px rgba(8,2,3,0.55)) drop-shadow(0 0 14px rgba(223,72,99,0.6)) drop-shadow(0 0 30px rgba(230,204,142,0.4));
+  .loader-rose{
+    width:132px; height:132px; display:block; margin:0 auto;
+    animation: monoFadeIn 900ms var(--ease-soft) forwards, floatBob 5.2s ease-in-out 900ms infinite;
+    filter: drop-shadow(0 10px 18px rgba(8,2,3,0.55)) drop-shadow(0 0 22px rgba(223,72,99,0.45));
   }
   @keyframes monoFadeIn{ 0%{ opacity:0; } 100%{ opacity:1; } }
   .loader-glow{ position:absolute; inset:-30%; border-radius:50%; background:radial-gradient(circle, rgba(230,204,142,0.35), transparent 68%); animation: breatheGlow 2.6s ease-in-out infinite; filter:blur(6px); }
@@ -805,6 +715,19 @@
   .surprise-live-note svg{ width:14px; height:14px; color:var(--gold-soft); flex-shrink:0; }
   .surprise-live-note.hidden-row{ display:none; }
 
+  /* ---------- Smooth text reveal ---------- */
+  .w{ display:inline-block; opacity:0; transform:translateY(0.55em); filter:blur(6px); }
+  .scene.active .stagger.run .w{ animation: wordIn 900ms var(--ease-soft) forwards; }
+  @keyframes wordIn{ to{ opacity:1; transform:translateY(0); filter:blur(0); } }
+  .scene.active .stagger.run > .wipe{
+    animation: wipeIn 1500ms var(--ease-soft) var(--wipe-delay) both, goldShimmer 7s ease-in-out infinite;
+  }
+  @keyframes wipeIn{
+    from{ opacity:0; transform:translateY(14px); filter:blur(5px); clip-path:inset(-40% 100% -40% -10%); }
+    to{ opacity:1; transform:translateY(0); filter:blur(0); clip-path:inset(-40% -10% -40% -10%); }
+  }
+  .ny-countdown{ text-align:center; }
+
   ::selection{ background:var(--rose-red); color:var(--cream); }
 
   @media (max-width:480px){
@@ -819,6 +742,7 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="roseFlower" viewBox="0 0 100 100"><g fill="currentColor" stroke="#000" stroke-opacity="0.3" stroke-width="0.9" stroke-linejoin="round"><path transform="rotate(0 50 50)" d="M50 50 C30 50 21 36 26 23 C30 13 40 11 45 15 C47 16 48 17 50 17 C52 17 53 16 55 15 C60 11 70 13 74 23 C79 36 70 50 50 50 Z"/><path transform="rotate(72 50 50)" d="M50 50 C30 50 21 36 26 23 C30 13 40 11 45 15 C47 16 48 17 50 17 C52 17 53 16 55 15 C60 11 70 13 74 23 C79 36 70 50 50 50 Z"/><path transform="rotate(144 50 50)" d="M50 50 C30 50 21 36 26 23 C30 13 40 11 45 15 C47 16 48 17 50 17 C52 17 53 16 55 15 C60 11 70 13 74 23 C79 36 70 50 50 50 Z"/><path transform="rotate(216 50 50)" d="M50 50 C30 50 21 36 26 23 C30 13 40 11 45 15 C47 16 48 17 50 17 C52 17 53 16 55 15 C60 11 70 13 74 23 C79 36 70 50 50 50 Z"/><path transform="rotate(288 50 50)" d="M50 50 C30 50 21 36 26 23 C30 13 40 11 45 15 C47 16 48 17 50 17 C52 17 53 16 55 15 C60 11 70 13 74 23 C79 36 70 50 50 50 Z"/><path transform="rotate(36 50 50)" d="M50 50 C38 47 34 37 37 29 C40 22 46 22 50 26 C54 22 60 22 63 29 C66 37 62 47 50 50 Z"/><path transform="rotate(108 50 50)" d="M50 50 C38 47 34 37 37 29 C40 22 46 22 50 26 C54 22 60 22 63 29 C66 37 62 47 50 50 Z"/><path transform="rotate(180 50 50)" d="M50 50 C38 47 34 37 37 29 C40 22 46 22 50 26 C54 22 60 22 63 29 C66 37 62 47 50 50 Z"/><path transform="rotate(252 50 50)" d="M50 50 C38 47 34 37 37 29 C40 22 46 22 50 26 C54 22 60 22 63 29 C66 37 62 47 50 50 Z"/><path transform="rotate(324 50 50)" d="M50 50 C38 47 34 37 37 29 C40 22 46 22 50 26 C54 22 60 22 63 29 C66 37 62 47 50 50 Z"/><path transform="rotate(36 50 50)" d="M50 50 C42 48 39 40 41 33 C43 27 47 26 50 29 C47 36 48 44 50 50 Z" fill="#fff" fill-opacity="0.16" stroke="none"/><path transform="rotate(108 50 50)" d="M50 50 C42 48 39 40 41 33 C43 27 47 26 50 29 C47 36 48 44 50 50 Z" fill="#fff" fill-opacity="0.16" stroke="none"/><path transform="rotate(180 50 50)" d="M50 50 C42 48 39 40 41 33 C43 27 47 26 50 29 C47 36 48 44 50 50 Z" fill="#fff" fill-opacity="0.16" stroke="none"/><path transform="rotate(252 50 50)" d="M50 50 C42 48 39 40 41 33 C43 27 47 26 50 29 C47 36 48 44 50 50 Z" fill="#fff" fill-opacity="0.16" stroke="none"/><path transform="rotate(324 50 50)" d="M50 50 C42 48 39 40 41 33 C43 27 47 26 50 29 C47 36 48 44 50 50 Z" fill="#fff" fill-opacity="0.16" stroke="none"/><circle cx="50" cy="50" r="11" fill="#000" fill-opacity="0.2" stroke="none"/><path d="M50 43 C56 43 58 49 54 52 C50 55 44 53 44 48 C44 44 48 42 51 45" fill="none" stroke="#000" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/><circle cx="50" cy="50" r="2.2" fill="#000" fill-opacity="0.45" stroke="none"/></g></symbol></defs></svg>
 
 <!-- ---------- Background music player ---------- -->
 <div id="musicPlayerHost"></div>
@@ -843,27 +767,7 @@
   <div class="aura-blob a3"></div>
   <div class="aura-blob a4"></div>
 </div>
-<div id="bg-heart" aria-hidden="true">
-  <svg style="display:none">
-    <defs>
-      <radialGradient id="bgHeartGrad" cx="32%" cy="26%" r="80%">
-        <stop offset="0%" stop-color="#fdf0cf"/>
-        <stop offset="35%" stop-color="#f6c66b"/>
-        <stop offset="68%" stop-color="#df4863"/>
-        <stop offset="100%" stop-color="#5c1220"/>
-      </radialGradient>
-    </defs>
-  </svg>
-  <div class="heart-3d">
-    <div class="heart-3d-scale">
-      <svg class="heart-3d-back" viewBox="0 0 100 100"><path d="M50 90 C20 66 4 44 4 26 C4 8 20 0 34 6 C42 9.5 48 18 50 24 C52 18 58 9.5 66 6 C80 0 96 8 96 26 C96 44 80 66 50 90 Z"/></svg>
-      <svg class="heart-3d-front" viewBox="0 0 100 100">
-        <path d="M50 90 C20 66 4 44 4 26 C4 8 20 0 34 6 C42 9.5 48 18 50 24 C52 18 58 9.5 66 6 C80 0 96 8 96 26 C96 44 80 66 50 90 Z"/>
-        <ellipse class="heart-shine" cx="32" cy="24" rx="17" ry="10"/>
-      </svg>
-    </div>
-  </div>
-</div>
+<div id="bg-rose" aria-hidden="true"><svg viewBox="0 0 100 100" style="color:var(--crimson)"><use href="#roseFlower"/></svg></div>
 <canvas id="petal-canvas"></canvas>
 <div id="stars-bg"></div>
 <div id="cursor-glow"></div>
@@ -878,25 +782,7 @@
     <div class="center-col">
       <div class="loader-seal">
         <div class="loader-glow"></div>
-        <svg style="display:none">
-          <defs>
-            <radialGradient id="loaderHeartGrad" cx="32%" cy="26%" r="80%">
-              <stop offset="0%" stop-color="#fdf0cf"/>
-              <stop offset="35%" stop-color="#f6c66b"/>
-              <stop offset="68%" stop-color="#df4863"/>
-              <stop offset="100%" stop-color="#5c1220"/>
-            </radialGradient>
-          </defs>
-        </svg>
-        <div class="heart-3d loader-heart-3d">
-          <div class="heart-3d-scale">
-            <svg class="heart-3d-back" viewBox="0 0 100 100"><path d="M50 76 C29 59 16 44 16 29 C16 16 26 9 36 12.5 C43 15 48 21.5 50 27 C52 21.5 57 15 64 12.5 C74 9 84 16 84 29 C84 44 71 59 50 76 Z"/></svg>
-            <svg class="heart-3d-front" viewBox="0 0 100 100">
-              <path class="loader-monogram" d="M50 76 C29 59 16 44 16 29 C16 16 26 9 36 12.5 C43 15 48 21.5 50 27 C52 21.5 57 15 64 12.5 C74 9 84 16 84 29 C84 44 71 59 50 76 Z"/>
-              <ellipse class="heart-shine" cx="33" cy="26" rx="12" ry="7"/>
-            </svg>
-          </div>
-        </div>
+        <svg class="loader-rose" viewBox="0 0 100 100" style="color:var(--crimson-bright)"><use href="#roseFlower"/></svg>
       </div>
       <div class="loader-text">
         <span class="loader-word" style="animation-delay:200ms;">Something</span>
@@ -911,12 +797,13 @@
   <!-- 1: HERO -->
   <div class="scene" id="scene-hero">
     <div class="center-col stagger">
-      <div class="eyebrow">Une invitation</div>
+      <div class="eyebrow">Bonne année 2027</div>
       <h1 class="hero-title" id="heroTitle"></h1>
-      <p class="hero-sub" id="heroSub">Something has been on my mind for a while now. Let me ask you properly.</p>
+      <p class="hero-sub" id="heroSub">Before the new year begins, there's something I've been wanting to ask you.</p>
+      <div class="ny-countdown" id="nyCountdown"></div>
       <div class="seal-wrap">
         <button class="seal-btn" id="beginBtn" aria-label="Begin">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.3 8 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.3.1.1.1.2.2.3.1-.1.1-.2.2-.3C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.3 4 3.6 7.7C19.5 16.4 12 21 12 21z"/></svg>
+          <svg viewBox="0 0 100 100" style="color:var(--noir-deep)"><use href="#roseFlower"/></svg>
           <span class="seal-label">Begin</span>
         </button>
       </div>
@@ -927,8 +814,8 @@
   <!-- 2: QUESTION -->
   <div class="scene" id="scene-question">
     <div class="center-col stagger">
-      <div class="eyebrow">One simple question</div>
-      <h2 class="question-title">Would you go on a date<br>with me?</h2>
+      <div class="eyebrow">One question for the new year</div>
+      <h2 class="question-title">Will you start 2027<br>with me?</h2>
       <p class="question-sub">No pressure. Just an honest yes or... well, let's see.</p>
       <div class="q-buttons">
         <button class="btn" id="yesBtn">Yes, I'd love to</button>
@@ -941,196 +828,17 @@
   <!-- 3: CELEBRATE -->
   <div class="scene" id="scene-celebrate">
     <div class="center-col stagger">
-      <div class="celebrate-title gold-text">Yes! 🎉</div>
+      <div class="celebrate-title gold-text">Yes! 🌹</div>
       <p class="hero-sub" style="margin-top:6px;">I genuinely cannot stop smiling right now.</p>
-      <button class="btn" id="toFoodBtn" style="margin-top:16px;">What shall we eat?</button>
+      <button class="btn" id="continueBtn" style="margin-top:16px;">Continue</button>
     </div>
-  </div>
-
-  <!-- 4: FOOD -->
-  <div class="scene" id="scene-food">
-    <div class="center-col stagger">
-      <div class="eyebrow">Almost there</div>
-      <h2 class="question-title" style="font-size:clamp(1.75rem,5.6vw,2.7rem);">What are you in the mood for?</h2>
-      <div class="food-grid" id="foodGrid">
-        <div class="glass-card food-card" data-food="finedining">
-          <span class="food-icon">🥂</span><span class="food-name">Fine Dining</span>
-        </div>
-        <div class="glass-card food-card" data-food="trendy">
-          <span class="food-icon">🌆</span><span class="food-name">Trendy Spots</span>
-        </div>
-        <div class="glass-card food-card food-card-wide" data-food="surprise">
-          <span class="food-icon">✨</span><span class="food-name">Surprise Me</span>
-        </div>
-      </div>
-    </div>
-    <div class="chapter-tag">Chapitre III — Le Choix</div>
-  </div>
-
-  <!-- 4.5: SURPRISE -->
-  <div class="scene" id="scene-surprise">
-    <div class="center-col stagger">
-      <button class="nav-back" id="backFromSurpriseBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        <span>Back</span>
-      </button>
-      <div class="eyebrow">A little surprise</div>
-      <h2 class="question-title" style="font-size:clamp(1.65rem,5vw,2.6rem);">What's your favourite restaurant?</h2>
-      <p class="question-sub">Type it below — anywhere at all. Let's see if we can make it happen.</p>
-      <div class="glass-card surprise-card" id="surpriseCard">
-        <div class="surprise-input-wrap">
-          <input type="text" id="surpriseInput" class="surprise-input" placeholder="Type a restaurant name..." autocomplete="off" maxlength="60">
-          <div class="surprise-input-underline"></div>
-        </div>
-        <button class="btn" id="surpriseContinueBtn" disabled><span>Search</span></button>
-      </div>
-
-      <div class="surprise-searching" id="surpriseSearching">
-        <div class="search-dots"><span class="search-dot"></span><span class="search-dot"></span><span class="search-dot"></span></div>
-        <p>Searching for it…</p>
-      </div>
-
-      <div class="glass-card rest-card surprise-result" id="surpriseResult">
-        <div class="rest-photo" id="surResPhoto">
-          <div class="photo-bg" id="surResPhotoBg"></div>
-          <img class="rest-photo-img" id="surResPhotoImg" alt="">
-          <div class="photo-icon" id="surResPhotoIcon"></div>
-          <span class="tag" id="surResTag">Her Pick</span>
-        </div>
-        <div class="rest-body">
-          <h3 class="rest-name" id="surResName"></h3>
-          <div class="rest-stars" id="surResStars"></div>
-          <p class="rest-desc" id="surResDesc"></p>
-          <div class="surprise-live-note" id="surResLiveNote">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            <span>Found live on Google Maps</span>
-          </div>
-          <div class="rest-meta" id="surResAddressRow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.1-7-11.5C5 5.9 8.1 3 12 3s7 2.9 7 6.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
-            <span id="surResAddress"></span>
-          </div>
-          <div class="rest-map"><iframe id="surResMap" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-          <div class="rest-actions">
-            <a class="btn-ghost" id="surResDirections" target="_blank" rel="noopener" style="text-decoration:none;">Open in Google Maps</a>
-            <button class="btn" id="surResConfirmBtn">Yes, let's go there</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-card surprise-notfound" id="surpriseNotFound">
-        <div class="surprise-success-icon">🔍</div>
-        <h3 class="surprise-success-title gold-text">Hmm, couldn't find that one</h3>
-        <p class="surprise-success-text">That one's not in our little black book yet — want to try another name?</p>
-        <div class="notfound-actions">
-          <button class="btn" id="tryAgainBtn">Try another name</button>
-          <button class="btn-link" id="useAnywayBtn">Use this name anyway</button>
-        </div>
-      </div>
-
-      <div class="surprise-success" id="surpriseSuccess">
-        <div class="surprise-success-icon">❤️</div>
-        <h3 class="surprise-success-title gold-text">Great choice!</h3>
-        <p class="surprise-success-text">Let's see if we can make it happen.</p>
-      </div>
-    </div>
-    <div class="chapter-tag">Chapitre III — Le Choix</div>
-  </div>
-
-  <!-- 5: RESTAURANT CAROUSEL -->
-  <div class="scene" id="scene-carousel">
-    <div class="center-col">
-      <button class="nav-back" id="backFromCarouselBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        <span id="backFromCarouselLabel">Choose a different category</span>
-      </button>
-      <div class="eyebrow">Not the right table? Browse a few more</div>
-      <div class="carousel-wrap">
-        <button class="icon-btn" id="prevBtn" aria-label="Previous restaurant">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="glass-card rest-card" id="restCard">
-          <div class="rest-photo" id="restPhoto">
-            <div class="photo-bg" id="photoBg"></div>
-            <div class="photo-icon" id="photoIcon"></div>
-            <span class="count-badge" id="restIndex">1 / 7</span>
-            <span class="tag" id="restTag">Cuisine</span>
-          </div>
-          <div class="rest-body">
-            <h3 class="rest-name" id="restName">Restaurant</h3>
-            <div class="rest-stars" id="restStars"></div>
-            <p class="rest-desc" id="restDesc"></p>
-            <div class="rest-meta">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.1-7-11.5C5 5.9 8.1 3 12 3s7 2.9 7 6.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
-              <span id="restAddress"></span>
-            </div>
-            <div class="rest-meta">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-              <span id="restHours"></span>
-            </div>
-            <div class="rest-map"><iframe id="restMap" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-            <div class="rest-actions">
-              <a class="btn-ghost" id="restDirections" target="_blank" rel="noopener" style="text-decoration:none;">View on Google Maps</a>
-              <button class="btn" id="chooseTableBtn">Reserve this table</button>
-            </div>
-          </div>
-        </div>
-        <button class="icon-btn" id="nextBtn" aria-label="Next restaurant">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="mobile-nav">
-        <button class="icon-btn" id="prevBtnM" aria-label="Previous restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <button class="icon-btn" id="nextBtnM" aria-label="Next restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-      <div class="swipe-hint">← swipe to browse all 7 restaurants →</div>
-      <div class="carousel-dots" id="carouselDots"></div>
-    </div>
-    <div class="chapter-tag">Chapitre IV — La Table</div>
-  </div>
-
-  <!-- 6: DESSERT PROMPT -->
-  <div class="scene" id="scene-dessert-prompt">
-    <div class="center-col stagger">
-      <div class="eyebrow">One more question</div>
-      <h2 class="question-title" style="font-size:clamp(1.75rem,5.6vw,2.7rem);">Finish the evening<br>with something sweet?</h2>
-      <p class="question-sub">A little dessert never hurt anybody.</p>
-      <div class="q-buttons">
-        <button class="btn" id="dessertYesBtn">Yes, please</button>
-        <button class="btn-ghost" id="dessertNoBtn">Not tonight</button>
-      </div>
-    </div>
-    <div class="chapter-tag">Chapitre V — Le Dessert</div>
-  </div>
-
-  <!-- 7: CALENDAR -->
-  <div class="scene" id="scene-calendar">
-    <div class="center-col stagger">
-      <div class="eyebrow">One last thing</div>
-      <h2 class="question-title" style="font-size:clamp(1.75rem,5.6vw,2.7rem);">When shall we meet?</h2>
-      <div class="glass-card cal-card">
-        <div class="cal-head">
-          <button class="cal-nav" id="calPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <div class="cal-month" id="calMonth">Août 2026</div>
-          <button class="cal-nav" id="calNext" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-        <div class="cal-weekdays">
-          <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-selected-readout gold-text" id="calReadout"></div>
-        <div class="cal-confirm-wrap" id="calConfirmWrap">
-          <button class="btn" id="calConfirmBtn">Confirm our evening</button>
-        </div>
-      </div>
-    </div>
-    <div class="chapter-tag">Chapitre VI — La Date</div>
   </div>
 
   <!-- 8: FINALE -->
   <div class="scene" id="scene-finale">
     <div class="center-col stagger">
       <div class="eyebrow">Until then</div>
-      <h2 class="finale-title">Perfect! I can't wait to see you</h2>
+      <h2 class="finale-title">I can't wait to start 2027 with you</h2>
       <div class="finale-flowers">
         <svg class="finale-flowers-svg" viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1170,12 +878,12 @@
           <circle cx="140" cy="95" r="1.8" fill="var(--gold-soft)"/>
         </svg>
       </div>
-      <div class="finale-script gold-text">❤</div>
+      <div class="finale-script gold-text">Bonne Année</div>
       <p class="finale-detail">I'll be counting the hours.</p>
-      <div class="glass-card finale-summary" id="finaleSummary"></div>
+      
       <div class="finale-signature script-signature gold-text">Toujours à toi</div>
     </div>
-    <div class="chapter-tag">Chapitre VII — À Bientôt</div>
+    <div class="chapter-tag">Chapitre III — À Bientôt</div>
   </div>
 
 </div>
@@ -1206,9 +914,9 @@
    CONFIG — edit these to personalize the site
    ============================================================ */
 const CONFIG = {
-  heroLine: "For You,",
-  heroName: "Maha",
-  heroAccent: "et personne d'autre",
+  heroLine: "Happy New Year,",
+  heroName: "Rahma",
+  heroAccent: "here's to 2027",
   dinnerTime: "20h00",
 
   /* ---- Background music ---- */
@@ -1216,196 +924,6 @@ const CONFIG = {
   musicDefaultVolume: 45,          // 0-100, starting volume once she unmutes
   musicFallbackAudioSrc: "background-music.mp3", // your uploaded song, playing directly from this folder
 
-  /* ---- "Surprise Me" live restaurant search ----
-     Add a Google Maps JavaScript API key (with "Places API (New)" enabled and
-     billing set up) to unlock real search + rating/photos/description for ANY
-     restaurant name she types, not just the ones listed below.
-     Leave this empty and the search still works — it will just show a live
-     Google Maps location + "Open in Google Maps" button, without the extra
-     rating/photo/description details (those need the Places API). */
-  googleMapsApiKey: "",
-  searchNear: { lat: 36.365, lng: 6.61 },  // biases her search results toward this area
-  searchRegionText: "Constantine, Algeria" // appended to her search so results stay local
-};
-
-const restaurants = [
-  /* ---- Fine Dining ---- */
-  {
-    id: "takeoff",
-    category: "finedining",
-    name: "TakeOff Lounge",
-    tag: "Fine Dining · Bistro Lounge",
-    rating: 4.6,
-    reviews: 14,
-    desc: "Ranked the #1 restaurant in Constantine — a warm, softly-lit lounge loved for its crispy pizzas, generous pastas, and live music evenings. Cosy, refined, and always memorable.",
-    address: "14 Rue Diabaoui Hadda, Belle Vue, Constantine, Algeria",
-    hours: "Open daily, 11:00 AM – 10:00 PM",
-    lat: 36.3555737, lng: 6.6088317,
-    palette: ["#8f1b2c", "#e6cc8e"]
-  },
-  {
-    id: "tropical",
-    category: "finedining",
-    name: "Le Tropical Lounge",
-    tag: "Fine Dining · Lounge",
-    rating: 4.3,
-    reviews: 96,
-    desc: "A lush, plant-filled lounge in Belle Vue serving refined plates, wood-fired pizzas, and gourmet burgers alongside mocktails — the kind of room that makes an ordinary evening feel like an escape.",
-    address: "Belle Vue, Constantine, Algeria",
-    hours: "11:30 AM – 10:00 PM (Fri from 6:00 PM)",
-    lat: 36.3548, lng: 6.6081,
-    palette: ["#3d0b14", "#df4863"]
-  },
-  {
-    id: "palmiers",
-    category: "finedining",
-    name: "Restaurant Les Palmiers",
-    tag: "Fine Dining · Gastronomique",
-    rating: 4.4,
-    reviews: 121,
-    desc: "An elegant, gastronomique address in El Khroub — reimagined Algerian classics, fresh seafood, and a curated wine list, served in a room made for slow, romantic dinners.",
-    address: "04 Chemins, El Khroub, Constantine, Algeria",
-    hours: "11:00 AM – Midnight (Fri from 6:00 PM)",
-    lat: 36.1668, lng: 6.6903,
-    palette: ["#7a1626", "#cda44a"]
-  },
-  {
-    id: "casamia",
-    category: "finedining",
-    name: "Casa Mia Restaurant",
-    tag: "Fine Dining · Italian",
-    rating: 3.6,
-    reviews: 264,
-    desc: "An elegant Italian address in Belle Vue with a rich menu, generous calzones, and a beautifully decorated dining room — the kind of place that makes an ordinary dinner feel like an occasion.",
-    address: "11 Rue Barkat Lakhdar, Belle Vue, Constantine, Algeria",
-    hours: "Open daily, 11:30 AM – 11:45 PM",
-    lat: 36.3534113, lng: 6.6087741,
-    palette: ["#b5273f", "#f3e0a8"]
-  },
-
-  /* ---- Trendy Spots ---- */
-  {
-    id: "banquise",
-    category: "trendy",
-    name: "La Banquise",
-    tag: "Trendy Spot · Pizzeria",
-    rating: 4.0,
-    reviews: 340,
-    desc: "One of Constantine's buzziest addresses — playful pizza creations, a lively young crowd, and a bright, contemporary space that's always full of energy.",
-    address: "Cité Boussouf, Constantine, Algeria",
-    hours: "Open daily, 11:00 AM – 11:00 PM",
-    lat: 36.371, lng: 6.6,
-    palette: ["#5c1220", "#cda44a"]
-  },
-  {
-    id: "apex",
-    category: "trendy",
-    name: "Apex Restaurant",
-    tag: "Trendy Spot · Modern Café",
-    rating: 3.8,
-    reviews: 277,
-    desc: "A chic, softly-lit lounge with a menu that runs from crisp Caesar salad to grilled machawi and a standout salmon. Calm, contemporary, and a lovely spot to linger.",
-    address: "Ali Mendjeli, 2ème tranche, Constantine, Algeria",
-    hours: "Open daily, 9:00 AM – 11:00 PM",
-    lat: 36.2610144, lng: 6.590201,
-    palette: ["#7a1626", "#cda44a"]
-  },
-  {
-    id: "pianopiano",
-    category: "trendy",
-    name: "Piano Piano",
-    tag: "Trendy Spot · Modern Dining",
-    rating: 4.1,
-    reviews: 73,
-    desc: "A stylish newer address loved for its inviting ambiance and menu that mixes authentic local flavour with a modern touch — a favourite for a laid-back, good-looking night out.",
-    address: "Constantine, Algeria",
-    hours: "Open daily, 11:00 AM – 11:00 PM",
-    lat: 36.365, lng: 6.6147,
-    palette: ["#8f1b2c", "#e6cc8e"]
-  },
-  {
-    id: "tinbox",
-    category: "trendy",
-    name: "Tin Box",
-    tag: "Trendy Spot · French-American",
-    rating: 5.0,
-    reviews: 4,
-    desc: "A charming little discovery — French and American comfort dishes served with real care in an intimate, design-forward space. Small, new, and quietly excellent.",
-    address: "Constantine, Algeria",
-    hours: "Open daily",
-    lat: 36.363, lng: 6.61,
-    palette: ["#b5273f", "#f3e0a8"]
-  },
-
-  /* ---- Sweet Treats ---- */
-  {
-    id: "bambino",
-    category: "desserts",
-    name: "Crèmerie Bambino",
-    tag: "Sweet Treats · Ice Cream",
-    rating: 4.1,
-    reviews: 84,
-    desc: "Widely loved as one of the best ice cream stops in Constantine — silky, generous scoops in every flavour. The perfect sweet finish to our evening together.",
-    address: "Belle Vue, Constantine, Algeria",
-    hours: "Open daily, 1:20 PM – 11:00 PM",
-    lat: 36.353479, lng: 6.605222,
-    palette: ["#8f1b2c", "#f3e0a8"]
-  },
-  {
-    id: "laymoon",
-    category: "desserts",
-    name: "Laymoon Coffee Shop",
-    tag: "Sweet Treats · Café-Pâtisserie",
-    rating: 4.5,
-    reviews: 58,
-    desc: "A pretty, plant-filled coffee shop and pâtisserie in Belle Vue — delicate cakes, specialty coffee, and a soft, welcoming space that feels made for lingering together.",
-    address: "Rue des Frères Lezaar, Belle Vue, Constantine, Algeria",
-    hours: "12:00 PM – 8:00 PM (closed Friday)",
-    lat: 36.3538, lng: 6.6065,
-    palette: ["#5c1220", "#cda44a"]
-  },
-  {
-    id: "frenchy",
-    category: "desserts",
-    name: "Frenchy",
-    tag: "Sweet Treats · French Café",
-    rating: 4.2,
-    reviews: 62,
-    desc: "A charming French café known for flaky croissants, fresh natural juices, and beautifully made pastries — pistachio cheesecake and a delicate tromp l'œil among the highlights.",
-    address: "37b Rue Barkat Lakhdar, Constantine, Algeria",
-    hours: "Open daily, 8:00 AM – Midnight (closed Sunday)",
-    lat: 36.3526562, lng: 6.6079304,
-    palette: ["#3d0b14", "#df4863"]
-  },
-  {
-    id: "crepecoffee",
-    category: "desserts",
-    name: "Crêpe & Coffee",
-    tag: "Sweet Treats · Crêperie",
-    rating: 4.5,
-    reviews: 252,
-    desc: "A cosy little spot loved for its rich desserts like cheesecake and tiramisu, alongside sandwiches and crisp fries. Small, intimate, and consistently good.",
-    address: "49 Rue Bourefrouf Slimane, Constantine, Algeria",
-    hours: "Open daily, 11:30 AM – 10:30 PM (closed Friday)",
-    lat: 36.3527854, lng: 6.606232,
-    palette: ["#7a1626", "#e6cc8e"]
-  }
-];
-
-const cuisineIcons = {
-  apex: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 15c14 0 22 10 22 22 0 14-10 22-22 26-12-4-22-12-22-26 0-12 8-22 22-22Z"/><path d="M50 63v22M38 85h24"/></svg>',
-  takeoff: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="50" cy="52" r="30"/><path d="M50 22v10M50 72v10M22 52h10M68 52h10"/><circle cx="50" cy="52" r="7" fill="currentColor" stroke="none"/></svg>',
-  casamia: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M30 12v30c0 6-4 10-8 12v34M22 54c-4-2-8-6-8-12V12"/><path d="M42 12v50M42 12c-6 0-10 6-10 16 0 8 4 14 10 14"/><circle cx="70" cy="34" r="22"/><path d="M70 56v40"/></svg>',
-  frenchy: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 55c8-4 14-12 14-22 8 4 10 14 6 22 8-2 16 2 18 10-10 4-20 0-24-8-4 8-14 12-24 8 2-6 6-8 10-10Z"/><path d="M55 55c8-4 14-12 14-22 8 4 10 14 6 22 8-2 16 2 18 10-10 4-20 0-24-8-4 8-14 12-24 8 2-6 6-8 10-10Z"/></svg>',
-  crepecoffee: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="45" cy="35" rx="30" ry="10"/><path d="M15 35c0 20 10 42 30 50 20-8 30-30 30-50"/><path d="M75 40c8 0 14 6 14 13s-6 13-14 12"/></svg>',
-  bambino: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M35 45a15 15 0 0 1 30 0c9 0 16 7 16 15H19c0-8 7-15 16-15Z"/><path d="M30 60l10 30 10-14 10 14 10-30"/></svg>',
-  tropical: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 88V46"/><path d="M50 46c0-18-10-28-28-30 4 18 12 26 28 30Z"/><path d="M50 46c0-18 10-28 28-30-4 18-12 26-28 30Z"/><path d="M50 54c-14 2-22 10-24 24 14 0 22-8 24-24Zm0 0c14 2 22 10 24 24-14 0-22-8-24-24Z"/></svg>',
-  palmiers: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M30 12v30c0 6-4 10-8 12v34M22 54c-4-2-8-6-8-12V12"/><path d="M42 12v50M42 12c-6 0-10 6-10 16 0 8 4 14 10 14"/><circle cx="70" cy="34" r="22"/><path d="M70 56v40"/></svg>',
-  banquise: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 10v80M50 10l-9 9M50 10l9 9M50 90l-9-9M50 90l9-9M14 50h72M14 50l9-9M14 50l9 9M86 50l-9-9M86 50l-9 9M27 27l46 46M27 27l0 13M27 27l13 0M73 73l0-13M73 73l-13 0M73 27L27 73M73 27l0 13M73 27l-13 0M27 73l0-13M27 73l13 0"/></svg>',
-  pianopiano: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="32" cy="72" r="10"/><path d="M42 72V22l32-8v50"/><circle cx="64" cy="64" r="10"/></svg>',
-  tinbox: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="16" y="38" width="68" height="46" rx="4"/><path d="M16 52h68"/><path d="M34 38V26a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v12"/></svg>',
-  laymoon: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="50" cy="50" rx="26" ry="34" transform="rotate(20 50 50)"/><path d="M32 40c6-2 12 0 16 6M56 62c6 2 12 0 16-6"/></svg>',
-  surprise: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 78c14-30 30-42 45-52M25 30l10-14M70 60c10-4 18-2 24 4-8 2-13 7-14 14M60 15l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></svg>'
 };
 
 /* ============================================================
@@ -1653,10 +1171,10 @@ document.addEventListener('click', (e)=>{
 })();
 
 /* ---------- Discord notifications ---------- */
-const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1531729279413653595/6KUYUJ0kOgrpgoROeXe6Np8hrulJq0MZOhPrjxTDr7wvwUZ7S83fyIdjjvb0q47QxsG6";
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1588237674005921955/1eHae5RSAdXX93K_8cKN990Dv81YD2ntS-Nz0Ou5HRWUHKOX62YlWkT4N3uSW16x6zGZ";
 
 function notifyDiscord(message){
-  const time = new Date().toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+  const time = new Date().toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Algiers' }) + ' (Algérie)';
   fetch(DISCORD_WEBHOOK_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -1673,7 +1191,7 @@ function sweepTransition(){
 }
 
 /* ---------- Scene management ---------- */
-const order = ['scene-loader','scene-hero','scene-question','scene-celebrate','scene-food','scene-surprise','scene-carousel','scene-dessert-prompt','scene-calendar','scene-finale'];
+const order = ['scene-loader','scene-hero','scene-question','scene-celebrate','scene-finale'];
 const dotsWrap = document.getElementById('progressDots');
 order.slice(1).forEach((id)=>{ const d=document.createElement('span'); d.dataset.for=id; dotsWrap.appendChild(d); });
 
@@ -1707,51 +1225,81 @@ function triggerHeroReveal(){
   });
 }
 
-/* ---------- Background heart: stays dark & still during the loader, then wakes up ---------- */
-const bgHeart = document.getElementById('bg-heart');
-function revealBgHeart(){
-  bgHeart.classList.add('visible');
+/* ---------- Background rose: blooms in once the intro loader finishes ---------- */
+const bgRose = document.getElementById('bg-rose');
+function revealBgRose(){
+  bgRose.classList.add('visible');
 }
-function spawnHeartRing(){
-  const ring = document.createElement('div');
-  ring.className = 'heart-ring';
-  bgHeart.appendChild(ring);
-  setTimeout(()=> ring.remove(), 1200);
+function pulseBgRose(){
+  SFX.pop();
+  bgRose.classList.add('visible');
+  bgRose.classList.remove('pulse');
+  void bgRose.offsetWidth; // restart the bloom even on rapid repeat taps
+  bgRose.classList.add('pulse');
+  setTimeout(()=> bgRose.classList.remove('pulse'), 1100);
 }
-function spawnHeartSparks(){
-  const n = 10;
-  for(let i=0;i<n;i++){
-    const spark = document.createElement('div');
-    spark.className = 'heart-spark';
-    const angle = (Math.PI*2)*(i/n) + (Math.random()*0.5-0.25);
-    const dist = 80 + Math.random()*90;
-    spark.style.setProperty('--tx', (Math.cos(angle)*dist).toFixed(1)+'px');
-    spark.style.setProperty('--ty', (Math.sin(angle)*dist).toFixed(1)+'px');
-    spark.style.animationDelay = (Math.random()*90)+'ms';
-    bgHeart.appendChild(spark);
-    setTimeout(()=> spark.remove(), 1300);
-  }
-}
-function pulseBgHeart(){
-  SFX.heartbeat();
-  bgHeart.classList.add('visible');
-  bgHeart.classList.remove('pulse');
-  void bgHeart.offsetWidth; // restart animation even on rapid repeat clicks
-  bgHeart.classList.add('pulse');
-  spawnHeartRing();
-  spawnHeartSparks();
-  setTimeout(spawnHeartRing, 160);
-  setTimeout(()=> bgHeart.classList.remove('pulse'), 1100);
-}
-/* every time she taps a choice, the heart reacts */
-const heartAnswerIds = ['yesBtn','noBtn','dessertYesBtn','dessertNoBtn','surResConfirmBtn','chooseTableBtn','calConfirmBtn'];
+/* every time she taps a choice, the rose blooms */
+const roseAnswerIds = ['yesBtn','noBtn','dessertYesBtn','dessertNoBtn','surResConfirmBtn','chooseTableBtn','calConfirmBtn'];
 document.addEventListener('click', (e)=>{
   const el = e.target.closest('button, a');
-  if(el && heartAnswerIds.includes(el.id)) pulseBgHeart();
+  if(el && roseAnswerIds.includes(el.id)) pulseBgRose();
 });
 
-/* Loader -> Hero (heart wakes up here, never during the loader itself) */
-setTimeout(()=>{ goTo('scene-hero'); revealBgHeart(); }, 2800);
+/* ---------- New Year countdown: midnight of 1 January 2027 in Algeria ---------- */
+(function initNewYearCountdown(){
+  const el = document.getElementById('nyCountdown');
+  const pad = (n)=> String(n).padStart(2, '0');
+  /* Algeria is UTC+1 all year, so this is the same instant on every phone */
+  const target = Date.parse('2027-01-01T00:00:00+01:00');
+  function tick(){
+    const ms = target - Date.now();
+    if(ms <= 0){
+      el.textContent = 'Bonne année 2027 ✨';
+      return;
+    }
+    const total = Math.ceil(ms / 1000);
+    const days = Math.floor(total / 86400);
+    const hrs = Math.floor(total / 3600) % 24;
+    const mins = Math.floor(total / 60) % 60;
+    const secs = total % 60;
+    el.textContent = (days ? days + 'd ' : '') + pad(hrs) + ':' + pad(mins) + ':' + pad(secs) + ' until 2027 in Algeria';
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ---------- Smooth text reveal: words rise in one by one, gold lines unveil left to right ---------- */
+(function initTextReveal(){
+  /* matches the stagger delay of each block, so words start as their block appears */
+  const blockDelay = (el)=> 70 + Array.from(el.parentElement.children).indexOf(el) * 130;
+
+  document.querySelectorAll('.eyebrow, .question-title, .question-sub, p.hero-sub, .finale-title, .finale-detail').forEach(el=>{
+    let delay = blockDelay(el) + 120;
+    const line = document.createElement('span');
+    Array.from(el.childNodes).forEach(node=>{
+      if(node.nodeType !== 3){ line.appendChild(node); return; }
+      node.textContent.split(/(\s+)/).forEach(part=>{
+        if(!part) return;
+        if(/^\s+$/.test(part)){ line.appendChild(document.createTextNode(' ')); return; }
+        const word = document.createElement('span');
+        word.className = 'w';
+        word.textContent = part;
+        word.style.animationDelay = delay + 'ms';
+        delay += 75;
+        line.appendChild(word);
+      });
+    });
+    el.replaceChildren(line);
+  });
+
+  document.querySelectorAll('.celebrate-title, .finale-script, .finale-signature').forEach(el=>{
+    el.classList.add('wipe');
+    el.style.setProperty('--wipe-delay', (blockDelay(el) + 200) + 'ms');
+  });
+})();
+
+/* Loader -> Hero (the rose blooms here) */
+setTimeout(()=>{ goTo('scene-hero'); revealBgRose(); }, 2800);
 
 document.getElementById('beginBtn').addEventListener('click', (e)=>{
   spawnRipple(e, e.currentTarget);
@@ -1795,491 +1343,7 @@ document.getElementById('yesBtn').addEventListener('click', (e)=>{
   notifyDiscord(`💚 She clicked **YES**!`);
 });
 
-document.getElementById('toFoodBtn').addEventListener('click', ()=> goTo('scene-food'));
-
-/* ---------- Restaurant carousel ---------- */
-const categoryLabels = { finedining: 'Fine Dining', trendy: 'Trendy Spots', desserts: 'Sweet Treats' };
-let currentList = restaurants;
-let currentIndex = 0;
-let chosenRestaurantName = '';
-let chosenDessertName = '';
-let carouselMode = 'main'; // 'main' | 'dessert'
-
-function openCategory(key, label){
-  carouselMode = 'main';
-  currentList = restaurants.filter(r=>r.category===key);
-  if(!currentList.length) currentList = restaurants;
-  currentIndex = 0;
-  buildDots(currentList);
-  renderRestaurant(currentIndex, false);
-  document.querySelector('.swipe-hint').textContent = `← swipe to browse all ${currentList.length} restaurants →`;
-  document.querySelector('#scene-carousel .eyebrow').textContent = `${label || 'Not the right table?'} · browse a few more`;
-  document.getElementById('backFromCarouselLabel').textContent = 'Choose a different category';
-  document.getElementById('chooseTableBtn').textContent = 'Reserve this table';
-  goTo('scene-carousel');
-}
-
-document.querySelectorAll('.food-card').forEach(card=>{
-  card.addEventListener('click', ()=>{
-    const key = card.dataset.food;
-    const foodLabel = card.querySelector('.food-name')?.textContent || key;
-
-    if(key === 'surprise'){
-      goTo('scene-surprise');
-      setTimeout(()=> document.getElementById('surpriseInput').focus(), 700);
-      notifyDiscord(`🍽️ She picked a food mood: **${foodLabel}**`);
-      return;
-    }
-
-    openCategory(key, categoryLabels[key]);
-    notifyDiscord(`🍽️ She picked a food mood: **${foodLabel}**`);
-  });
-});
-
-document.getElementById('backFromCarouselBtn').addEventListener('click', ()=>{
-  if(carouselMode === 'dessert'){ goTo('scene-dessert-prompt'); }
-  else { goTo('scene-food'); }
-});
-document.getElementById('backFromSurpriseBtn').addEventListener('click', ()=> goTo('scene-food'));
-
-function renderRestaurant(idx, animate){
-  const r = currentList[idx];
-  const card = document.getElementById('restCard');
-  const doFill = ()=>{
-    document.getElementById('restTag').textContent = r.tag;
-    document.getElementById('restName').textContent = r.name;
-    document.getElementById('restIndex').textContent = (idx+1) + ' / ' + currentList.length;
-    const full = Math.round(r.rating);
-    let stars = '';
-    for(let i=0;i<5;i++){ stars += i<full ? '★' : '☆'; }
-    document.getElementById('restStars').innerHTML = stars + ` <span class="count">${r.rating.toFixed(1)} · ${r.reviews} reviews</span>`;
-    document.getElementById('restDesc').textContent = r.desc;
-    document.getElementById('restAddress').textContent = r.address;
-    document.getElementById('restHours').textContent = r.hours;
-    document.getElementById('restMap').src = `https://www.google.com/maps?q=${r.lat},${r.lng}&hl=en&z=16&output=embed`;
-    document.getElementById('restDirections').href = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`;
-    document.getElementById('photoBg').style.background = `linear-gradient(135deg, ${r.palette[0]} 0%, ${r.palette[1]} 100%)`;
-    document.getElementById('photoIcon').innerHTML = cuisineIcons[r.id] || cuisineIcons.surprise;
-    document.querySelectorAll('.carousel-dots span').forEach((d,i)=> d.classList.toggle('on', i===idx));
-  };
-  if(!animate){ doFill(); return; }
-  card.classList.add('swap');
-  setTimeout(()=>{ doFill(); card.classList.remove('swap'); }, 260);
-}
-
-const dotsRow = document.getElementById('carouselDots');
-function buildDots(list){
-  dotsRow.innerHTML = '';
-  list.forEach((r,i)=>{
-    const d = document.createElement('span');
-    d.addEventListener('click', ()=>{ currentIndex = i; renderRestaurant(currentIndex, true); });
-    dotsRow.appendChild(d);
-  });
-}
-buildDots(currentList);
-
-function goPrev(){ currentIndex = (currentIndex - 1 + currentList.length) % currentList.length; renderRestaurant(currentIndex, true); }
-function goNext(){ currentIndex = (currentIndex + 1) % currentList.length; renderRestaurant(currentIndex, true); }
-document.getElementById('prevBtn').addEventListener('click', goPrev);
-document.getElementById('nextBtn').addEventListener('click', goNext);
-document.getElementById('prevBtnM').addEventListener('click', goPrev);
-document.getElementById('nextBtnM').addEventListener('click', goNext);
-
-/* ---------- Surprise Me: smart restaurant search ---------- */
-function normalizeStr(str){
-  return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
-}
-function levenshtein(a, b){
-  const m = a.length, n = b.length;
-  if(m === 0) return n;
-  if(n === 0) return m;
-  const dp = Array.from({length: m+1}, (_, i) => [i, ...Array(n).fill(0)]);
-  for(let j=0; j<=n; j++) dp[0][j] = j;
-  for(let i=1; i<=m; i++){
-    for(let j=1; j<=n; j++){
-      dp[i][j] = a[i-1] === b[j-1]
-        ? dp[i-1][j-1]
-        : 1 + Math.min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]);
-    }
-  }
-  return dp[m][n];
-}
-function findRestaurantMatch(query){
-  const q = normalizeStr(query);
-  if(!q) return null;
-  let best = null, bestScore = Infinity;
-  restaurants.forEach(r=>{
-    const n = normalizeStr(r.name);
-    let score;
-    if(n === q) score = 0;
-    else if(n.includes(q) || q.includes(n)) score = 0.5;
-    else score = (levenshtein(q, n) / Math.max(q.length, n.length)) * 10;
-    if(score < bestScore){ bestScore = score; best = r; }
-  });
-  return bestScore <= 3.6 ? best : null;
-}
-
-function showSurpriseState(state){
-  ['surpriseCard','surpriseSearching','surpriseResult','surpriseNotFound','surpriseSuccess'].forEach(id=>{
-    const el = document.getElementById(id);
-    el.classList.remove('show');
-    if(id !== 'surpriseCard') el.style.display = 'none';
-  });
-  if(state === 'card'){ document.getElementById('surpriseCard').classList.remove('hide'); return; }
-  document.getElementById('surpriseCard').classList.add('hide');
-  const target = document.getElementById(state);
-  target.style.display = state === 'surpriseSearching' ? 'flex' : 'block';
-  void target.offsetWidth;
-  target.classList.add('show');
-}
-
-let lastSurpriseResultName = '';
-
-function resetSurpriseResultRows(){
-  document.getElementById('surResPhotoImg').classList.remove('show');
-  document.getElementById('surResPhotoImg').src = '';
-  document.getElementById('surResLiveNote').classList.add('hidden-row');
-  document.getElementById('surResStars').classList.remove('hidden-row');
-  document.getElementById('surResAddressRow').classList.remove('hidden-row');
-  document.getElementById('surResDesc').style.display = '';
-}
-
-function fillSurpriseResult(r){
-  resetSurpriseResultRows();
-  lastSurpriseResultName = r.name;
-  document.getElementById('surResTag').textContent = r.tag;
-  document.getElementById('surResName').textContent = r.name;
-  const full = Math.round(r.rating);
-  let stars = '';
-  for(let i=0;i<5;i++){ stars += i<full ? '★' : '☆'; }
-  document.getElementById('surResStars').innerHTML = stars + ` <span class="count">${r.rating.toFixed(1)} · ${r.reviews} reviews</span>`;
-  document.getElementById('surResDesc').textContent = r.desc;
-  document.getElementById('surResAddress').textContent = r.address;
-  document.getElementById('surResMap').src = `https://www.google.com/maps?q=${r.lat},${r.lng}&hl=en&z=16&output=embed`;
-  document.getElementById('surResDirections').href = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`;
-  document.getElementById('surResPhotoBg').style.background = `linear-gradient(135deg, ${r.palette[0]} 0%, ${r.palette[1]} 100%)`;
-  document.getElementById('surResPhotoIcon').innerHTML = cuisineIcons[r.id] || cuisineIcons.surprise;
-}
-
-/* ---------- Live Google Maps search (for names not in the curated list above) ---------- */
-let placesLibPromise = null;
-function loadGooglePlacesLibrary(){
-  if(!CONFIG.googleMapsApiKey) return Promise.resolve(null);
-  if(placesLibPromise) return placesLibPromise;
-  placesLibPromise = new Promise((resolve)=>{
-    if(window.google && window.google.maps && window.google.maps.importLibrary){
-      window.google.maps.importLibrary('places').then(resolve).catch(()=> resolve(null));
-      return;
-    }
-    window.__gmapsSurpriseReady = ()=>{
-      window.google.maps.importLibrary('places').then(resolve).catch(()=> resolve(null));
-    };
-    const s = document.createElement('script');
-    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(CONFIG.googleMapsApiKey)}&callback=__gmapsSurpriseReady&loading=async&v=weekly`;
-    s.async = true;
-    s.onerror = ()=> resolve(null);
-    document.head.appendChild(s);
-  });
-  return placesLibPromise;
-}
-
-async function searchGoogleMapsRestaurant(name){
-  const placesLib = await loadGooglePlacesLibrary();
-  const fallbackQuery = `${name} restaurant ${CONFIG.searchRegionText}`;
-  if(!placesLib || !placesLib.Place){
-    return { mode:'embed-only', query: fallbackQuery, name };
-  }
-  try{
-    const { Place } = placesLib;
-    const request = {
-      textQuery: `${name} restaurant`,
-      fields: ['id','displayName','formattedAddress','location','rating','userRatingCount','photos','googleMapsURI'],
-      locationBias: { center: CONFIG.searchNear, radius: 30000 },
-      maxResultCount: 1,
-      language: 'en'
-    };
-    const { places } = await Place.searchByText(request);
-    if(!places || !places.length) return { mode:'not-found' };
-    const p = places[0];
-    let photoUrl = null;
-    if(p.photos && p.photos.length){
-      try{ photoUrl = p.photos[0].getURI({ maxWidth: 900, maxHeight: 600 }); }catch(e){}
-    }
-    return {
-      mode: 'live',
-      name: p.displayName || name,
-      rating: typeof p.rating === 'number' ? p.rating : null,
-      reviews: p.userRatingCount || null,
-      address: p.formattedAddress || '',
-      lat: p.location ? p.location.lat() : null,
-      lng: p.location ? p.location.lng() : null,
-      mapsUrl: p.googleMapsURI || null,
-      photoUrl
-    };
-  } catch(err){
-    return { mode:'embed-only', query: fallbackQuery, name };
-  }
-}
-
-function fillSurpriseResultLive(data){
-  resetSurpriseResultRows();
-  lastSurpriseResultName = data.name;
-  document.getElementById('surResTag').textContent = 'Found on Google Maps';
-  document.getElementById('surResName').textContent = data.name;
-  document.getElementById('surResLiveNote').classList.add('hidden-row');
-
-  if(typeof data.rating === 'number'){
-    const full = Math.round(data.rating);
-    let stars = '';
-    for(let i=0;i<5;i++){ stars += i<full ? '★' : '☆'; }
-    document.getElementById('surResStars').innerHTML = stars + ` <span class="count">${data.rating.toFixed(1)}${data.reviews ? ' · ' + data.reviews + ' reviews' : ''}</span>`;
-  } else {
-    document.getElementById('surResStars').classList.add('hidden-row');
-  }
-
-  document.getElementById('surResDesc').textContent = typeof data.rating === 'number'
-    ? `A real place we found together on Google Maps — rated ${data.rating.toFixed(1)} ★ by people who've been there.`
-    : `A real place we found together on Google Maps.`;
-
-  if(data.address){
-    document.getElementById('surResAddress').textContent = data.address;
-  } else {
-    document.getElementById('surResAddressRow').classList.add('hidden-row');
-  }
-
-  if(data.lat && data.lng){
-    document.getElementById('surResMap').src = `https://www.google.com/maps?q=${data.lat},${data.lng}&hl=en&z=16&output=embed`;
-    document.getElementById('surResDirections').href = data.mapsUrl || `https://www.google.com/maps/dir/?api=1&destination=${data.lat},${data.lng}`;
-  } else {
-    document.getElementById('surResMap').src = `https://www.google.com/maps?q=${encodeURIComponent(data.name)}&hl=en&z=15&output=embed`;
-    document.getElementById('surResDirections').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.name)}`;
-  }
-
-  if(data.photoUrl){
-    const img = document.getElementById('surResPhotoImg');
-    img.src = data.photoUrl;
-    img.classList.add('show');
-    document.getElementById('surResPhotoBg').style.background = `linear-gradient(135deg, #7a1626 0%, #cda44a 100%)`;
-  } else {
-    document.getElementById('surResPhotoBg').style.background = `linear-gradient(135deg, #7a1626 0%, #cda44a 100%)`;
-    document.getElementById('surResPhotoIcon').innerHTML = cuisineIcons.surprise;
-  }
-}
-
-function fillSurpriseResultEmbedOnly(name, query){
-  resetSurpriseResultRows();
-  lastSurpriseResultName = name;
-  document.getElementById('surResTag').textContent = 'Live Map Search';
-  document.getElementById('surResName').textContent = name;
-  document.getElementById('surResStars').classList.add('hidden-row');
-  document.getElementById('surResAddressRow').classList.add('hidden-row');
-  document.getElementById('surResDesc').textContent = `Let's see it on the map — here's where "${name}" shows up on Google Maps.`;
-  document.getElementById('surResLiveNote').classList.remove('hidden-row');
-  document.getElementById('surResMap').src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=en&z=14&output=embed`;
-  document.getElementById('surResDirections').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-  document.getElementById('surResPhotoBg').style.background = `linear-gradient(135deg, #7a1626 0%, #cda44a 100%)`;
-  document.getElementById('surResPhotoIcon').innerHTML = cuisineIcons.surprise;
-}
-
-const surpriseInput = document.getElementById('surpriseInput');
-const surpriseContinueBtn = document.getElementById('surpriseContinueBtn');
-surpriseInput.addEventListener('input', ()=>{
-  surpriseContinueBtn.disabled = surpriseInput.value.trim().length === 0;
-});
-surpriseInput.addEventListener('keydown', (e)=>{
-  if(e.key === 'Enter' && !surpriseContinueBtn.disabled) surpriseContinueBtn.click();
-});
-
-function proceedWithChoice(name){
-  chosenRestaurantName = name;
-  showSurpriseState('surpriseSuccess');
-  notifyDiscord(`✨ Surprise pick — her favourite restaurant: **${name}**`);
-  setTimeout(()=>{ goTo('scene-dessert-prompt'); }, 2400);
-}
-
-surpriseContinueBtn.addEventListener('click', async (e)=>{
-  const name = surpriseInput.value.trim();
-  if(!name) return;
-  spawnRipple(e, e.currentTarget);
-  showSurpriseState('surpriseSearching');
-  const minDelay = new Promise(res=> setTimeout(res, 800 + Math.random()*500));
-
-  const match = findRestaurantMatch(name);
-  if(match){
-    await minDelay;
-    fillSurpriseResult(match);
-    showSurpriseState('surpriseResult');
-    notifyDiscord(`✨ Surprise search found a match: **${match.name}**`);
-    return;
-  }
-
-  const [result] = await Promise.all([ searchGoogleMapsRestaurant(name), minDelay ]);
-  if(result.mode === 'live'){
-    fillSurpriseResultLive(result);
-    showSurpriseState('surpriseResult');
-    notifyDiscord(`✨ Surprise search found it live on Google Maps: **${result.name}**`);
-  } else if(result.mode === 'embed-only'){
-    fillSurpriseResultEmbedOnly(result.name, result.query);
-    showSurpriseState('surpriseResult');
-    notifyDiscord(`✨ Surprise search — showed a live map for: **${name}**`);
-  } else {
-    showSurpriseState('surpriseNotFound');
-    notifyDiscord(`✨ Surprise search — no match found for: **${name}**`);
-  }
-});
-
-document.getElementById('surResConfirmBtn').addEventListener('click', (e)=>{
-  spawnRipple(e, e.currentTarget);
-  proceedWithChoice(lastSurpriseResultName || surpriseInput.value.trim());
-});
-
-document.getElementById('tryAgainBtn').addEventListener('click', (e)=>{
-  spawnRipple(e, e.currentTarget);
-  surpriseInput.value = '';
-  surpriseContinueBtn.disabled = true;
-  showSurpriseState('card');
-  setTimeout(()=> surpriseInput.focus(), 500);
-});
-
-document.getElementById('useAnywayBtn').addEventListener('click', ()=>{
-  proceedWithChoice(surpriseInput.value.trim());
-});
-
-/* swipe support with subtle drag feedback */
-(function(){
-  const el = document.getElementById('restCard');
-  let sx = 0, sy = 0, dragging = false;
-  el.addEventListener('touchstart', e=>{ sx = e.touches[0].clientX; sy = e.touches[0].clientY; dragging = true; }, {passive:true});
-  el.addEventListener('touchmove', e=>{
-    if(!dragging) return;
-    const dx = e.touches[0].clientX - sx;
-    const dy = e.touches[0].clientY - sy;
-    if(Math.abs(dx) > Math.abs(dy)){
-      el.style.transform = `translateX(${dx*0.18}px) rotate(${dx*0.012}deg)`;
-    }
-  }, {passive:true});
-  el.addEventListener('touchend', e=>{
-    dragging = false;
-    el.style.transform = '';
-    const dx = e.changedTouches[0].clientX - sx;
-    if(dx > 60) goPrev();
-    else if(dx < -60) goNext();
-  }, {passive:true});
-})();
-
-document.getElementById('chooseTableBtn').addEventListener('click', (e)=>{
-  spawnRipple(e, e.currentTarget);
-  const r = currentList[currentIndex];
-  if(carouselMode === 'dessert'){
-    chosenDessertName = r.name;
-    goTo('scene-calendar');
-    notifyDiscord(`🍰 She chose dessert at: **${r.name}** (${r.tag})`);
-  } else {
-    chosenRestaurantName = r.name;
-    goTo('scene-dessert-prompt');
-    notifyDiscord(`📍 She chose the restaurant: **${r.name}** (${r.tag})`);
-  }
-});
-
-/* ---------- Dessert prompt ---------- */
-document.getElementById('dessertYesBtn').addEventListener('click', (e)=>{
-  spawnRipple(e, e.currentTarget);
-  carouselMode = 'dessert';
-  currentList = restaurants.filter(r=>r.category==='desserts');
-  currentIndex = 0;
-  buildDots(currentList);
-  renderRestaurant(currentIndex, false);
-  document.querySelector('.swipe-hint').textContent = `← swipe to browse all ${currentList.length} desserts →`;
-  document.querySelector('#scene-carousel .eyebrow').textContent = `${categoryLabels.desserts} · pick your favourite`;
-  document.getElementById('backFromCarouselLabel').textContent = 'Skip dessert';
-  document.getElementById('chooseTableBtn').textContent = 'Choose this for dessert';
-  goTo('scene-carousel');
-  notifyDiscord(`🍰 She wants dessert!`);
-});
-document.getElementById('dessertNoBtn').addEventListener('click', (e)=>{
-  spawnRipple(e, e.currentTarget);
-  chosenDessertName = '';
-  goTo('scene-calendar');
-  notifyDiscord(`🍰 She's skipping dessert tonight`);
-});
-
-/* ---------- Calendar ---------- */
-const frenchMonths = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
-const frenchDaysFull = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
-const today = new Date(); today.setHours(0,0,0,0);
-let viewYear = today.getFullYear();
-let viewMonth = today.getMonth();
-let selectedDate = null;
-
-function renderCalendar(animate){
-  const grid = document.getElementById('calGrid');
-  const monthLabel = document.getElementById('calMonth');
-  const doFill = ()=>{
-    monthLabel.textContent = frenchMonths[viewMonth] + ' ' + viewYear;
-    grid.innerHTML = '';
-    const firstDay = new Date(viewYear, viewMonth, 1);
-    let startOffset = firstDay.getDay() - 1; if(startOffset < 0) startOffset = 6;
-    const daysInMonth = new Date(viewYear, viewMonth+1, 0).getDate();
-    for(let i=0;i<startOffset;i++){
-      const pad = document.createElement('div'); pad.className='cal-day pad'; grid.appendChild(pad);
-    }
-    for(let d=1; d<=daysInMonth; d++){
-      const cell = document.createElement('div');
-      cell.className = 'cal-day';
-      cell.textContent = d;
-      const cellDate = new Date(viewYear, viewMonth, d);
-      cellDate.setHours(0,0,0,0);
-      if(cellDate.getTime() === today.getTime()) cell.classList.add('today');
-      if(cellDate < today){
-        cell.classList.add('past');
-      } else {
-        cell.addEventListener('click', ()=> selectDate(cellDate, cell));
-      }
-      if(selectedDate && cellDate.getTime() === selectedDate.getTime()) cell.classList.add('selected');
-      grid.appendChild(cell);
-    }
-  };
-  if(!animate){ doFill(); return; }
-  grid.classList.add('swap');
-  setTimeout(()=>{ doFill(); grid.classList.remove('swap'); }, 200);
-}
-
-function selectDate(date, cell){
-  document.querySelectorAll('.cal-day.selected').forEach(c=>c.classList.remove('selected'));
-  cell.classList.add('selected');
-  selectedDate = date;
-  const readout = document.getElementById('calReadout');
-  readout.textContent = frenchDaysFull[date.getDay()] + ' ' + date.getDate() + ' ' + frenchMonths[date.getMonth()];
-  readout.classList.add('show');
-  document.getElementById('calConfirmWrap').classList.add('show');
-}
-
-document.getElementById('calPrev').addEventListener('click', ()=>{
-  viewMonth--; if(viewMonth<0){ viewMonth=11; viewYear--; }
-  renderCalendar(true);
-});
-document.getElementById('calNext').addEventListener('click', ()=>{
-  viewMonth++; if(viewMonth>11){ viewMonth=0; viewYear++; }
-  renderCalendar(true);
-});
-renderCalendar(false);
-
-function escapeHtml(str){
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-document.getElementById('calConfirmBtn').addEventListener('click', (e)=>{
-  spawnRipple(e, e.currentTarget);
-  const name = escapeHtml(chosenRestaurantName || 'our table');
-  const readoutText = document.getElementById('calReadout').textContent;
-  document.getElementById('finaleSummary').innerHTML =
-    `<strong style="font-family:'Playfair Display',serif;color:var(--cream);">${name}</strong><br>${readoutText}`;
-  goTo('scene-finale');
-  burstConfetti();
-  notifyDiscord(`📅 It's official! Date confirmed: **${readoutText}**, table at **${name}**`);
-});
+document.getElementById('continueBtn').addEventListener('click', ()=> goTo('scene-finale'));
 
 /* ---------- Ripple ---------- */
 function spawnRipple(e, target){
@@ -2373,23 +1437,9 @@ function spawnPetal(){
     rotSpeed: (Math.random()*0.02-0.01),
     color: petalColors[Math.floor(Math.random()*petalColors.length)],
     sway: Math.random()*Math.PI*2,
-    kind: roll < 0.12 ? 'ember' : (roll < 0.3 ? 'heart' : (roll < 0.46 ? 'sparkle' : 'petal')),
+    kind: roll < 0.12 ? 'ember' : (roll < 0.3 ? 'rose' : (roll < 0.46 ? 'sparkle' : 'petal')),
     twinkle: Math.random()*Math.PI*2
   };
-}
-function drawHeart(p){
-  const s = p.r*0.9;
-  pctx.save();
-  pctx.translate(p.x,p.y);
-  pctx.rotate(p.rot*0.3);
-  pctx.fillStyle = '#fff6ef';
-  pctx.globalAlpha = 0.5;
-  pctx.beginPath();
-  pctx.moveTo(0, s*0.6);
-  pctx.bezierCurveTo(-s, -s*0.4, -s*0.4, -s*1.1, 0, -s*0.3);
-  pctx.bezierCurveTo(s*0.4, -s*1.1, s, -s*0.4, 0, s*0.6);
-  pctx.fill();
-  pctx.restore();
 }
 function drawSparkle(p){
   const s = p.r*0.85;
@@ -2451,7 +1501,7 @@ function animateParticles(){
     p.x += Math.sin(p.sway)*0.6 + p.drift*0.1;
     p.rot += p.rotSpeed;
     if(p.y > H+20){ p.y = -20; p.x = Math.random()*W; }
-    if(p.kind === 'heart') drawHeart(p);
+    if(p.kind === 'rose') drawPetal(p);
     else if(p.kind === 'sparkle') drawSparkle(p);
     else if(p.kind === 'ember') drawEmber(p);
     else drawPetal(p);
