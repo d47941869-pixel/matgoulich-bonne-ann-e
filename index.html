@@ -815,7 +815,7 @@
   <div class="scene" id="scene-question">
     <div class="center-col stagger">
       <div class="eyebrow">One question for the new year</div>
-      <h2 class="question-title">Will you start 2027<br>with me?</h2>
+      <h2 class="question-title">Will you go on a<br>second date with me?</h2>
       <p class="question-sub">No pressure. Just an honest yes or... well, let's see.</p>
       <div class="q-buttons">
         <button class="btn" id="yesBtn">Yes, I'd love to</button>
@@ -829,7 +829,7 @@
   <div class="scene" id="scene-celebrate">
     <div class="center-col stagger">
       <div class="celebrate-title gold-text">Yes! 🌹</div>
-      <p class="hero-sub" style="margin-top:6px;">I genuinely cannot stop smiling right now.</p>
+      <p class="hero-sub" style="margin-top:6px;">A second date with you. I genuinely cannot stop smiling.</p>
       <button class="btn" id="continueBtn" style="margin-top:16px;">Continue</button>
     </div>
   </div>
@@ -838,7 +838,7 @@
   <div class="scene" id="scene-finale">
     <div class="center-col stagger">
       <div class="eyebrow">Until then</div>
-      <h2 class="finale-title">I can't wait to start 2027 with you</h2>
+      <h2 class="finale-title">I can't wait for our second date</h2>
       <div class="finale-flowers">
         <svg class="finale-flowers-svg" viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1340,7 +1340,7 @@ document.getElementById('yesBtn').addEventListener('click', (e)=>{
   spawnRipple(e, e.currentTarget);
   goTo('scene-celebrate');
   burstConfetti();
-  notifyDiscord(`💚 She clicked **YES**!`);
+  notifyDiscord(`💚 She said **YES** to a second date!`);
 });
 
 document.getElementById('continueBtn').addEventListener('click', ()=> goTo('scene-finale'));
